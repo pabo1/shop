@@ -1,4 +1,4 @@
-﻿import AdminLayout from '@/Components/AdminLayout';
+import AdminLayout from '@/Components/AdminLayout';
 import { Head, Link, router } from '@inertiajs/react';
 import { Article } from '@/types/shop';
 
@@ -12,7 +12,7 @@ export default function AdminArticlesIndex({ articles }: { articles: Article[] }
     return (
         <AdminLayout
             title="Блог и новости"
-            subtitle="Храните статьи, новости и редакционные материалы в одной админ-панели Laravel."
+            subtitle="Храните статьи, новости и редакционные материалы в одной админ-панели."
         >
             <Head title="Блог и новости" />
 
@@ -50,4 +50,5 @@ export default function AdminArticlesIndex({ articles }: { articles: Article[] }
         </AdminLayout>
     );
 }
+
 

@@ -1,4 +1,4 @@
-﻿import { PageProps } from '@/types';
+import { PageProps } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
 import { PropsWithChildren } from 'react';
 
@@ -21,7 +21,7 @@ export default function StorefrontLayout({ children }: PropsWithChildren) {
                             Atelier Home
                         </Link>
                         <p className="text-sm text-slate-500">
-                            Интернет-магазин на Laravel с блогом, новостями и админ-панелью
+                            Интернет-магазин с блогом, новостями и удобной админ-панелью
                         </p>
                     </div>
 
@@ -76,11 +76,12 @@ export default function StorefrontLayout({ children }: PropsWithChildren) {
 
             <footer className="border-t border-[color:var(--shop-line)] bg-[color:var(--shop-panel)]">
                 <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-8 text-sm text-slate-500 lg:flex-row lg:items-center lg:justify-between">
-                    <p>Atelier Home — готовая основа интернет-магазина на Laravel.</p>
+                    <p>Atelier Home — готовая основа современного интернет-магазина.</p>
                     <p>Каталог, инфоблоки, блог, новости и админ-панель уже подготовлены к развитию.</p>
                 </div>
             </footer>
         </div>
     );
 }
+
 

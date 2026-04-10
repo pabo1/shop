@@ -1,8 +1,8 @@
-п»їimport { Article, Category, ContentBlock, Paginated, Product } from '@/types/shop';
+import { Article, Category, ContentBlock, Paginated, Product } from '@/types/shop';
 import { Link } from '@inertiajs/react';
 
 function articleTypeLabel(type: Article['type']) {
-    return type === 'blog' ? 'Р‘Р»РѕРі' : 'РќРѕРІРѕСЃС‚Рё';
+    return type === 'blog' ? 'Блог' : 'Новости';
 }
 
 export function Currency({ amount, currency }: { amount: string | number; currency: string }) {
@@ -25,7 +25,7 @@ export function ProductCard({ product }: { product: Product }) {
             )}
             <div className="space-y-4 p-5">
                 <div className="space-y-2">
-                    <p className="text-xs uppercase tracking-[0.24em] text-slate-400">{product.category?.name ?? 'РљРѕР»Р»РµРєС†РёСЏ'}</p>
+                    <p className="text-xs uppercase tracking-[0.24em] text-slate-400">{product.category?.name ?? 'Коллекция'}</p>
                     <h3 className="text-2xl font-semibold text-slate-950">{product.name}</h3>
                     <p className="text-sm text-slate-500">{product.excerpt}</p>
                 </div>
@@ -41,7 +41,7 @@ export function ProductCard({ product }: { product: Product }) {
                         )}
                     </div>
                     <Link href={route('catalog.show', product.slug)} className="rounded-full bg-slate-900 px-4 py-2 text-sm text-white">
-                        РћС‚РєСЂС‹С‚СЊ
+                        Открыть
                     </Link>
                 </div>
             </div>
@@ -53,7 +53,7 @@ export function CategoryPills({ categories }: { categories: Category[] }) {
     return (
         <div className="flex flex-wrap gap-3">
             <Link href={route('catalog.index')} className="rounded-full border border-stone-300 px-4 py-2 text-sm text-slate-700">
-                Р’СЃРµ РєР°С‚РµРіРѕСЂРёРё
+                Все категории
             </Link>
             {categories.map((category) => (
                 <Link
@@ -81,7 +81,7 @@ export function ArticleCard({ article }: { article: Article }) {
                     <p className="mt-3 text-sm text-slate-500">{article.excerpt}</p>
                 </div>
                 <Link href={route(`${article.type}.show`, article.slug)} className="inline-flex rounded-full bg-stone-200 px-4 py-2 text-sm text-slate-900">
-                    Р§РёС‚Р°С‚СЊ
+                    Читать
                 </Link>
             </div>
         </article>
@@ -90,19 +90,19 @@ export function ArticleCard({ article }: { article: Article }) {
 
 export function HeroBlocks({ blocks }: { blocks: ContentBlock[] }) {
     return (
-        <section className="mx-auto grid max-w-7xl gap-6 px-6 py-10 lg:grid-cols-[1.3fr_1fr]">
+        <section className="mx-auto grid max-w-7xl gap-6 px-6 py-10 lg:grid-cols-[1.7fr_0.85fr]">
             {blocks.map((block, index) => (
                 <div
                     key={block.id}
-                    className={index === 0 ? 'rounded-[36px] bg-[linear-gradient(135deg,#13212c_0%,#31404c_60%,#c96f3b_100%)] p-8 text-white lg:p-12' : 'rounded-[36px] border border-stone-200 bg-[color:var(--shop-panel)] p-8'}
+                    className={index === 0 ? 'rounded-[36px] bg-[linear-gradient(135deg,#13212c_0%,#31404c_60%,#c96f3b_100%)] p-8 text-white lg:min-h-[26rem] lg:p-14' : 'rounded-[36px] border border-stone-200 bg-[color:var(--shop-panel)] p-8'}
                 >
                     <p className={index === 0 ? 'text-sm uppercase tracking-[0.28em] text-white/70' : 'text-sm uppercase tracking-[0.28em] text-[color:var(--shop-accent)]'}>
                         {block.subtitle}
                     </p>
-                    <h1 className={index === 0 ? 'mt-6 max-w-xl text-5xl font-semibold leading-tight' : 'mt-6 text-3xl font-semibold text-slate-950'}>
+                    <h1 className={index === 0 ? 'mt-6 max-w-2xl text-5xl font-semibold leading-tight lg:text-6xl' : 'mt-6 text-3xl font-semibold text-slate-950'}>
                         {block.title}
                     </h1>
-                    <p className={index === 0 ? 'mt-6 max-w-xl text-lg text-white/75' : 'mt-4 text-base text-slate-600'}>
+                    <p className={index === 0 ? 'mt-6 max-w-2xl text-lg leading-8 text-white/75' : 'mt-4 text-base text-slate-600'}>
                         {block.content}
                     </p>
                     {block.cta_label && block.cta_link && (
@@ -142,4 +142,6 @@ export function Pagination<T>({ items }: { items: Paginated<T> }) {
         </div>
     );
 }
+
+
 

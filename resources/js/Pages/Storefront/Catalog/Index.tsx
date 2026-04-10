@@ -10,8 +10,8 @@ export default function CatalogIndex({ categories, products }: { categories: Cat
             <section className="mx-auto max-w-7xl px-6 py-12">
                 <div className="max-w-3xl">
                     <p className="text-sm uppercase tracking-[0.24em] text-[color:var(--shop-accent)]">Каталог</p>
-                    <h1 className="mt-4 text-5xl font-semibold text-slate-950">Гибкий каталог товаров для серьёзного интернет-магазина на Laravel</h1>
-                    <p className="mt-4 text-lg text-slate-500">Категории, популярные товары, цены, slug и остатки уже разнесены по отдельным таблицам предметной области.</p>
+                    <h1 className="mt-4 text-5xl font-semibold text-slate-950">Гибкий каталог товаров для серьёзного интернет-магазина</h1>
+                    <p className="mt-4 text-lg text-slate-500">Категории, популярные товары, цены и остатки уже разнесены по отдельным таблицам предметной области.</p>
                 </div>
                 <div className="mt-8">
                     <CategoryPills categories={categories} />

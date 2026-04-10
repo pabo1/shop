@@ -14,7 +14,7 @@ class StorefrontController extends Controller
     public function home(): Response
     {
         return Inertia::render('Storefront/Home', [
-            'heroBlocks' => ContentBlock::query()->where('placement', 'hero')->where('is_active', true)->orderBy('sort_order')->get(),
+            'heroBlocks' => ContentBlock::query()->where('placement', 'hero')->where('is_active', true)->orderBy('sort_order')->take(1)->get(),
             'featureBlocks' => ContentBlock::query()->where('placement', 'feature')->where('is_active', true)->orderBy('sort_order')->get(),
             'categories' => Category::query()->where('is_active', true)->orderBy('sort_order')->take(6)->get(),
             'featuredProducts' => Product::query()->with('category')->where('is_active', true)->where('is_featured', true)->take(6)->get(),

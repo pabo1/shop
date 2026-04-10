@@ -14,9 +14,6 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
         User::query()->updateOrCreate(
@@ -73,23 +70,12 @@ class DatabaseSeeder extends Seeder
             [
                 'title' => 'Современная мебель для реальных домов',
                 'slug' => 'hero-design',
-                'subtitle' => 'Интернет-магазин на Laravel',
+                'subtitle' => 'Современный интернет-магазин',
                 'content' => 'Каталог, блог, новости, промоблоки и отдельная админ-панель в одной системе.',
                 'cta_label' => 'Перейти в каталог',
                 'cta_link' => '/catalog',
                 'placement' => 'hero',
                 'sort_order' => 1,
-                'is_active' => true,
-            ],
-            [
-                'title' => 'Витрина и CMS, которые растут вместе с командой',
-                'slug' => 'hero-admin',
-                'subtitle' => 'Гибкие инфоблоки',
-                'content' => 'Используйте инфоблоки для акций, объявлений, сезонных предложений и лендинговых секций.',
-                'cta_label' => 'Открыть админку',
-                'cta_link' => '/admin',
-                'placement' => 'hero',
-                'sort_order' => 2,
                 'is_active' => true,
             ],
             [
@@ -114,7 +100,7 @@ class DatabaseSeeder extends Seeder
                 'title' => 'Контент под управлением CMS',
                 'slug' => 'cms',
                 'subtitle' => 'Блог, новости и акции',
-                'content' => 'Храните запуск товаров, редакционный контент и сервисную информацию внутри одного Laravel-проекта.',
+                'content' => 'Храните запуск товаров, редакционный контент и сервисную информацию внутри одной системы управления магазином.',
                 'placement' => 'feature',
                 'sort_order' => 3,
                 'is_active' => true,
@@ -255,7 +241,7 @@ class DatabaseSeeder extends Seeder
                 'slug' => 'admin-workflow-updated-editorial-publishing',
                 'type' => 'news',
                 'excerpt' => 'Теперь товары, статьи блога, новости и промоблоки собраны в одном административном разделе.',
-                'content' => 'Вместо распределения CMS-задач по нескольким системам команда может управлять структурой витрины и редакционным контентом внутри одного Laravel-кода.',
+                'content' => 'Вместо распределения CMS-задач по нескольким системам команда может управлять структурой витрины и редакционным контентом в одном проекте.',
                 'published_at' => now()->subDay(),
             ],
         ] as $article) {
@@ -269,4 +255,3 @@ class DatabaseSeeder extends Seeder
         }
     }
 }
-
