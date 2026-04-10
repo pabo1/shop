@@ -1,4 +1,4 @@
-import StorefrontLayout from '@/Components/StorefrontLayout';
+﻿import StorefrontLayout from '@/Components/StorefrontLayout';
 import { ArticleCard, HeroBlocks, ProductCard } from '@/Components/ShopSections';
 import { Head, Link } from '@inertiajs/react';
 import { Article, Category, ContentBlock, Product } from '@/types/shop';
@@ -20,7 +20,7 @@ export default function Home({
 }) {
     return (
         <StorefrontLayout>
-            <Head title="Atelier Home" />
+            <Head title="Главная" />
 
             <HeroBlocks blocks={heroBlocks} />
 
@@ -39,11 +39,11 @@ export default function Home({
             <section className="mx-auto max-w-7xl px-6 py-10">
                 <div className="mb-8 flex items-end justify-between gap-4">
                     <div>
-                        <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Catalog structure</p>
-                        <h2 className="mt-3 text-4xl font-semibold text-slate-950">Core categories</h2>
+                        <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Структура каталога</p>
+                        <h2 className="mt-3 text-4xl font-semibold text-slate-950">Основные категории</h2>
                     </div>
                     <Link href={route('catalog.index')} className="rounded-full border border-stone-300 px-5 py-3 text-sm text-slate-700">
-                        Open full catalog
+                        Открыть каталог
                     </Link>
                 </div>
                 <div className="grid gap-5 md:grid-cols-3">
@@ -59,8 +59,8 @@ export default function Home({
 
             <section className="mx-auto max-w-7xl px-6 py-10">
                 <div className="mb-8">
-                    <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Featured products</p>
-                    <h2 className="mt-3 text-4xl font-semibold text-slate-950">What the storefront is ready to sell</h2>
+                    <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Популярные товары</p>
+                    <h2 className="mt-3 text-4xl font-semibold text-slate-950">Товары, которые уже готовы к продаже</h2>
                 </div>
                 <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                     {featuredProducts.map((product) => (
@@ -74,11 +74,11 @@ export default function Home({
                     <div>
                         <div className="mb-6 flex items-end justify-between">
                             <div>
-                                <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Blog</p>
-                                <h2 className="mt-3 text-3xl font-semibold text-slate-950">Editorial content</h2>
+                                <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Блог</p>
+                                <h2 className="mt-3 text-3xl font-semibold text-slate-950">Полезные материалы</h2>
                             </div>
                             <Link href={route('blog.index')} className="text-sm text-slate-600 underline-offset-4 hover:underline">
-                                All posts
+                                Все статьи
                             </Link>
                         </div>
                         <div className="space-y-6">
@@ -90,11 +90,11 @@ export default function Home({
                     <div>
                         <div className="mb-6 flex items-end justify-between">
                             <div>
-                                <p className="text-sm uppercase tracking-[0.24em] text-slate-400">News</p>
-                                <h2 className="mt-3 text-3xl font-semibold text-slate-950">Project and store updates</h2>
+                                <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Новости</p>
+                                <h2 className="mt-3 text-3xl font-semibold text-slate-950">Обновления магазина и проекта</h2>
                             </div>
                             <Link href={route('news.index')} className="text-sm text-slate-600 underline-offset-4 hover:underline">
-                                All news
+                                Все новости
                             </Link>
                         </div>
                         <div className="space-y-6">
@@ -108,3 +108,4 @@ export default function Home({
         </StorefrontLayout>
     );
 }
+

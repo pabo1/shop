@@ -1,4 +1,4 @@
-import StorefrontLayout from '@/Components/StorefrontLayout';
+﻿import StorefrontLayout from '@/Components/StorefrontLayout';
 import { Currency, ProductCard } from '@/Components/ShopSections';
 import { Head } from '@inertiajs/react';
 import { Product } from '@/types/shop';
@@ -21,22 +21,22 @@ export default function ProductShow({ product, relatedProducts }: { product: Pro
                     </div>
                     <div className="mt-8 grid gap-4 sm:grid-cols-2">
                         <div className="rounded-3xl bg-stone-100 p-4">
-                            <p className="text-xs uppercase tracking-[0.24em] text-slate-400">SKU</p>
+                            <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Артикул</p>
                             <p className="mt-2 text-lg font-semibold text-slate-950">{product.sku}</p>
                         </div>
                         <div className="rounded-3xl bg-stone-100 p-4">
-                            <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Stock</p>
-                            <p className="mt-2 text-lg font-semibold text-slate-950">{product.stock} units</p>
+                            <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Остаток</p>
+                            <p className="mt-2 text-lg font-semibold text-slate-950">{product.stock} шт.</p>
                         </div>
                     </div>
-                    <button className="mt-8 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white">Add to cart later</button>
+                    <button className="mt-8 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white">Добавить в корзину позже</button>
                 </div>
             </section>
 
             <section className="mx-auto max-w-7xl px-6 pb-12">
                 <div className="mb-6">
-                    <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Related products</p>
-                    <h2 className="mt-3 text-3xl font-semibold text-slate-950">Same collection, similar mood</h2>
+                    <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Похожие товары</p>
+                    <h2 className="mt-3 text-3xl font-semibold text-slate-950">Та же коллекция, похожее настроение</h2>
                 </div>
                 <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
                     {relatedProducts.map((relatedProduct) => (
@@ -47,3 +47,4 @@ export default function ProductShow({ product, relatedProducts }: { product: Pro
         </StorefrontLayout>
     );
 }
+

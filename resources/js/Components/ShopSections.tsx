@@ -1,10 +1,14 @@
-import { Article, Category, ContentBlock, Paginated, Product } from '@/types/shop';
+﻿import { Article, Category, ContentBlock, Paginated, Product } from '@/types/shop';
 import { Link } from '@inertiajs/react';
+
+function articleTypeLabel(type: Article['type']) {
+    return type === 'blog' ? 'Блог' : 'Новости';
+}
 
 export function Currency({ amount, currency }: { amount: string | number; currency: string }) {
     return (
         <span>
-            {new Intl.NumberFormat('en-US', {
+            {new Intl.NumberFormat('ru-RU', {
                 style: 'currency',
                 currency,
                 maximumFractionDigits: 0,
@@ -21,7 +25,7 @@ export function ProductCard({ product }: { product: Product }) {
             )}
             <div className="space-y-4 p-5">
                 <div className="space-y-2">
-                    <p className="text-xs uppercase tracking-[0.24em] text-slate-400">{product.category?.name ?? 'Collection'}</p>
+                    <p className="text-xs uppercase tracking-[0.24em] text-slate-400">{product.category?.name ?? 'Коллекция'}</p>
                     <h3 className="text-2xl font-semibold text-slate-950">{product.name}</h3>
                     <p className="text-sm text-slate-500">{product.excerpt}</p>
                 </div>
@@ -37,7 +41,7 @@ export function ProductCard({ product }: { product: Product }) {
                         )}
                     </div>
                     <Link href={route('catalog.show', product.slug)} className="rounded-full bg-slate-900 px-4 py-2 text-sm text-white">
-                        View
+                        Открыть
                     </Link>
                 </div>
             </div>
@@ -49,7 +53,7 @@ export function CategoryPills({ categories }: { categories: Category[] }) {
     return (
         <div className="flex flex-wrap gap-3">
             <Link href={route('catalog.index')} className="rounded-full border border-stone-300 px-4 py-2 text-sm text-slate-700">
-                All categories
+                Все категории
             </Link>
             {categories.map((category) => (
                 <Link
@@ -72,12 +76,12 @@ export function ArticleCard({ article }: { article: Article }) {
             )}
             <div className="space-y-4 p-5">
                 <div>
-                    <p className="text-xs uppercase tracking-[0.24em] text-slate-400">{article.type}</p>
+                    <p className="text-xs uppercase tracking-[0.24em] text-slate-400">{articleTypeLabel(article.type)}</p>
                     <h3 className="mt-2 text-2xl font-semibold text-slate-950">{article.title}</h3>
                     <p className="mt-3 text-sm text-slate-500">{article.excerpt}</p>
                 </div>
                 <Link href={route(`${article.type}.show`, article.slug)} className="inline-flex rounded-full bg-stone-200 px-4 py-2 text-sm text-slate-900">
-                    Read article
+                    Читать
                 </Link>
             </div>
         </article>
@@ -138,3 +142,4 @@ export function Pagination<T>({ items }: { items: Paginated<T> }) {
         </div>
     );
 }
+

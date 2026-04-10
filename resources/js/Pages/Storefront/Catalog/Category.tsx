@@ -1,4 +1,4 @@
-import StorefrontLayout from '@/Components/StorefrontLayout';
+﻿import StorefrontLayout from '@/Components/StorefrontLayout';
 import { CategoryPills, Pagination, ProductCard } from '@/Components/ShopSections';
 import { Head } from '@inertiajs/react';
 import { Category, Paginated, Product } from '@/types/shop';
@@ -28,3 +28,4 @@ export default function CategoryShow({ category, categories, products }: { categ
         </StorefrontLayout>
     );
 }
+

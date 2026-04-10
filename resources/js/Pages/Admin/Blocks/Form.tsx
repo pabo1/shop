@@ -1,4 +1,4 @@
-import AdminLayout from '@/Components/AdminLayout';
+﻿import AdminLayout from '@/Components/AdminLayout';
 import { AdminCheckbox, AdminField, AdminFormActions, AdminInput, AdminSelect, AdminTextarea } from '@/Components/AdminForm';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { FormEvent } from 'react';
@@ -45,18 +45,18 @@ export default function AdminBlockForm({ block }: { block: ContentBlock | null }
 
     return (
         <AdminLayout
-            title={isEditing ? 'Edit info block' : 'Create info block'}
-            subtitle="Reusable blocks let you control homepage promos, infoblocks, seasonal campaigns and service sections."
+            title={isEditing ? 'Редактирование инфоблока' : 'Создание инфоблока'}
+            subtitle="Переиспользуемые блоки помогают управлять акциями, баннерами и сервисными секциями на главной странице."
         >
-            <Head title={isEditing ? 'Edit Info Block' : 'Create Info Block'} />
+            <Head title={isEditing ? 'Редактирование инфоблока' : 'Создание инфоблока'} />
 
             <form onSubmit={submit} className="space-y-6">
                 <div className="grid gap-6 lg:grid-cols-2">
-                    <AdminField label="Title" error={errors.title}>
+                    <AdminField label="Заголовок" error={errors.title}>
                         <AdminInput value={data.title} onChange={(event) => setData('title', event.target.value)} />
                     </AdminField>
 
-                    <AdminField label="Placement" error={errors.placement}>
+                    <AdminField label="Размещение" error={errors.placement}>
                         <AdminSelect value={data.placement} onChange={(event) => setData('placement', event.target.value)}>
                             <option value="hero">Hero</option>
                             <option value="feature">Feature</option>
@@ -64,44 +64,45 @@ export default function AdminBlockForm({ block }: { block: ContentBlock | null }
                         </AdminSelect>
                     </AdminField>
 
-                    <AdminField label="Slug" error={errors.slug} hint="Leave blank to generate from the title.">
+                    <AdminField label="Slug" error={errors.slug} hint="Оставьте пустым, чтобы сгенерировать из заголовка.">
                         <AdminInput value={data.slug} onChange={(event) => setData('slug', event.target.value)} />
                     </AdminField>
 
-                    <AdminField label="Sort order" error={errors.sort_order}>
+                    <AdminField label="Порядок сортировки" error={errors.sort_order}>
                         <AdminInput type="number" min="0" value={data.sort_order} onChange={(event) => setData('sort_order', event.target.value)} />
                     </AdminField>
 
-                    <AdminField label="Subtitle" error={errors.subtitle}>
+                    <AdminField label="Подзаголовок" error={errors.subtitle}>
                         <AdminInput value={data.subtitle} onChange={(event) => setData('subtitle', event.target.value)} />
                     </AdminField>
 
-                    <AdminField label="Image URL" error={errors.image}>
+                    <AdminField label="URL изображения" error={errors.image}>
                         <AdminInput value={data.image} onChange={(event) => setData('image', event.target.value)} />
                     </AdminField>
 
-                    <AdminField label="CTA label" error={errors.cta_label}>
+                    <AdminField label="Текст кнопки" error={errors.cta_label}>
                         <AdminInput value={data.cta_label} onChange={(event) => setData('cta_label', event.target.value)} />
                     </AdminField>
 
-                    <AdminField label="CTA link" error={errors.cta_link}>
+                    <AdminField label="Ссылка кнопки" error={errors.cta_link}>
                         <AdminInput value={data.cta_link} onChange={(event) => setData('cta_link', event.target.value)} />
                     </AdminField>
                 </div>
 
-                <AdminField label="Content" error={errors.content}>
+                <AdminField label="Содержимое" error={errors.content}>
                     <AdminTextarea value={data.content} onChange={(event) => setData('content', event.target.value)} className="min-h-40" />
                 </AdminField>
 
-                <AdminCheckbox label="Visible on storefront" checked={data.is_active} onChange={(checked) => setData('is_active', checked)} />
+                <AdminCheckbox label="Показывать на витрине" checked={data.is_active} onChange={(checked) => setData('is_active', checked)} />
 
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-6">
                     <Link href={route('admin.blocks.index')} className="text-sm text-slate-400 hover:text-white">
-                        Back to info blocks
+                        Назад к инфоблокам
                     </Link>
-                    <AdminFormActions processing={processing} submitLabel={isEditing ? 'Save block' : 'Create block'} />
+                    <AdminFormActions processing={processing} submitLabel={isEditing ? 'Сохранить блок' : 'Создать блок'} />
                 </div>
             </form>
         </AdminLayout>
     );
 }
+

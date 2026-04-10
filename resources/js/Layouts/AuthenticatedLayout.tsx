@@ -1,4 +1,4 @@
-import { PageProps } from '@/types';
+﻿import { PageProps } from '@/types';
 import ApplicationLogo from '@/Components/ApplicationLogo';
 import Dropdown from '@/Components/Dropdown';
 import NavLink from '@/Components/NavLink';
@@ -29,15 +29,15 @@ export default function Authenticated({
 
                             <div className="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                                 <NavLink href={route('dashboard')} active={route().current('dashboard')}>
-                                    Dashboard
+                                    Кабинет
                                 </NavLink>
                                 {navigation.isAdmin && (
                                     <NavLink href={route('admin.dashboard')} active={route().current('admin.*')}>
-                                        Admin
+                                        Админка
                                     </NavLink>
                                 )}
                                 <NavLink href={route('home')} active={route().current('home')}>
-                                    Storefront
+                                    Магазин
                                 </NavLink>
                             </div>
                         </div>
@@ -61,9 +61,9 @@ export default function Authenticated({
                                     </Dropdown.Trigger>
 
                                     <Dropdown.Content>
-                                        <Dropdown.Link href={route('profile.edit')}>Profile</Dropdown.Link>
+                                        <Dropdown.Link href={route('profile.edit')}>Профиль</Dropdown.Link>
                                         <Dropdown.Link href={route('logout')} method="post" as="button">
-                                            Log Out
+                                            Выйти
                                         </Dropdown.Link>
                                     </Dropdown.Content>
                                 </Dropdown>
@@ -87,15 +87,15 @@ export default function Authenticated({
                 <div className={(showingNavigationDropdown ? 'block' : 'hidden') + ' sm:hidden'}>
                     <div className="space-y-1 pb-3 pt-2">
                         <ResponsiveNavLink href={route('dashboard')} active={route().current('dashboard')}>
-                            Dashboard
+                            Кабинет
                         </ResponsiveNavLink>
                         {navigation.isAdmin && (
                             <ResponsiveNavLink href={route('admin.dashboard')} active={route().current('admin.*')}>
-                                Admin
+                                Админка
                             </ResponsiveNavLink>
                         )}
                         <ResponsiveNavLink href={route('home')} active={route().current('home')}>
-                            Storefront
+                            Магазин
                         </ResponsiveNavLink>
                     </div>
 
@@ -106,9 +106,9 @@ export default function Authenticated({
                         </div>
 
                         <div className="mt-3 space-y-1">
-                            <ResponsiveNavLink href={route('profile.edit')}>Profile</ResponsiveNavLink>
+                            <ResponsiveNavLink href={route('profile.edit')}>Профиль</ResponsiveNavLink>
                             <ResponsiveNavLink method="post" href={route('logout')} as="button">
-                                Log Out
+                                Выйти
                             </ResponsiveNavLink>
                         </div>
                     </div>
@@ -125,3 +125,4 @@ export default function Authenticated({
         </div>
     );
 }
+

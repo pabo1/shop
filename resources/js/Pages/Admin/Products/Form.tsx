@@ -1,4 +1,4 @@
-import AdminLayout from '@/Components/AdminLayout';
+﻿import AdminLayout from '@/Components/AdminLayout';
 import { AdminCheckbox, AdminField, AdminFormActions, AdminInput, AdminSelect, AdminTextarea } from '@/Components/AdminForm';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { FormEvent } from 'react';
@@ -59,18 +59,18 @@ export default function AdminProductForm({
 
     return (
         <AdminLayout
-            title={isEditing ? 'Edit product' : 'Create product'}
-            subtitle="Products feed the catalog, category pages and homepage featured selections."
+            title={isEditing ? 'Редактирование товара' : 'Создание товара'}
+            subtitle="Товары формируют каталог, страницы категорий и подборки на главной странице."
         >
-            <Head title={isEditing ? 'Edit Product' : 'Create Product'} />
+            <Head title={isEditing ? 'Редактирование товара' : 'Создание товара'} />
 
             <form onSubmit={submit} className="space-y-6">
                 <div className="grid gap-6 lg:grid-cols-2">
-                    <AdminField label="Product name" error={errors.name}>
+                    <AdminField label="Название товара" error={errors.name}>
                         <AdminInput value={data.name} onChange={(event) => setData('name', event.target.value)} />
                     </AdminField>
 
-                    <AdminField label="Category" error={errors.category_id}>
+                    <AdminField label="Категория" error={errors.category_id}>
                         <AdminSelect value={data.category_id} onChange={(event) => setData('category_id', event.target.value)}>
                             {categories.map((category) => (
                                 <option key={category.id} value={category.id}>
@@ -80,61 +80,62 @@ export default function AdminProductForm({
                         </AdminSelect>
                     </AdminField>
 
-                    <AdminField label="Slug" error={errors.slug} hint="Leave blank to generate from the name.">
+                    <AdminField label="Slug" error={errors.slug} hint="Оставьте пустым, чтобы сгенерировать из названия.">
                         <AdminInput value={data.slug} onChange={(event) => setData('slug', event.target.value)} />
                     </AdminField>
 
-                    <AdminField label="SKU" error={errors.sku}>
+                    <AdminField label="Артикул" error={errors.sku}>
                         <AdminInput value={data.sku} onChange={(event) => setData('sku', event.target.value)} />
                     </AdminField>
 
-                    <AdminField label="Price" error={errors.price}>
+                    <AdminField label="Цена" error={errors.price}>
                         <AdminInput type="number" step="0.01" min="0" value={data.price} onChange={(event) => setData('price', event.target.value)} />
                     </AdminField>
 
-                    <AdminField label="Old price" error={errors.old_price}>
+                    <AdminField label="Старая цена" error={errors.old_price}>
                         <AdminInput type="number" step="0.01" min="0" value={data.old_price} onChange={(event) => setData('old_price', event.target.value)} />
                     </AdminField>
 
-                    <AdminField label="Currency" error={errors.currency}>
+                    <AdminField label="Валюта" error={errors.currency}>
                         <AdminInput maxLength={3} value={data.currency} onChange={(event) => setData('currency', event.target.value.toUpperCase())} />
                     </AdminField>
 
-                    <AdminField label="Stock" error={errors.stock}>
+                    <AdminField label="Остаток" error={errors.stock}>
                         <AdminInput type="number" min="0" value={data.stock} onChange={(event) => setData('stock', event.target.value)} />
                     </AdminField>
                 </div>
 
-                <AdminField label="Short excerpt" error={errors.excerpt}>
+                <AdminField label="Краткое описание" error={errors.excerpt}>
                     <AdminInput value={data.excerpt} onChange={(event) => setData('excerpt', event.target.value)} />
                 </AdminField>
 
-                <AdminField label="Description" error={errors.description}>
+                <AdminField label="Описание" error={errors.description}>
                     <AdminTextarea value={data.description} onChange={(event) => setData('description', event.target.value)} />
                 </AdminField>
 
                 <div className="grid gap-6 lg:grid-cols-2">
-                    <AdminField label="Cover image URL" error={errors.cover_image}>
+                    <AdminField label="URL обложки" error={errors.cover_image}>
                         <AdminInput value={data.cover_image} onChange={(event) => setData('cover_image', event.target.value)} />
                     </AdminField>
 
-                    <AdminField label="Gallery URLs" error={errors.gallery} hint="One URL per line or separated by commas.">
+                    <AdminField label="URL галереи" error={errors.gallery} hint="Один URL на строку или список через запятую.">
                         <AdminTextarea value={data.gallery} onChange={(event) => setData('gallery', event.target.value)} className="min-h-24" />
                     </AdminField>
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2">
-                    <AdminCheckbox label="Featured on storefront" checked={data.is_featured} onChange={(checked) => setData('is_featured', checked)} />
-                    <AdminCheckbox label="Visible in catalog" checked={data.is_active} onChange={(checked) => setData('is_active', checked)} />
+                    <AdminCheckbox label="Показывать в рекомендациях" checked={data.is_featured} onChange={(checked) => setData('is_featured', checked)} />
+                    <AdminCheckbox label="Показывать в каталоге" checked={data.is_active} onChange={(checked) => setData('is_active', checked)} />
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-6">
                     <Link href={route('admin.products.index')} className="text-sm text-slate-400 hover:text-white">
-                        Back to products
+                        Назад к товарам
                     </Link>
-                    <AdminFormActions processing={processing} submitLabel={isEditing ? 'Save product' : 'Create product'} />
+                    <AdminFormActions processing={processing} submitLabel={isEditing ? 'Сохранить товар' : 'Создать товар'} />
                 </div>
             </form>
         </AdminLayout>
     );
 }
+

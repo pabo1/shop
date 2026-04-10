@@ -1,4 +1,4 @@
-import AdminLayout from '@/Components/AdminLayout';
+﻿import AdminLayout from '@/Components/AdminLayout';
 import { AdminCheckbox, AdminField, AdminFormActions, AdminInput, AdminTextarea } from '@/Components/AdminForm';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { FormEvent } from 'react';
@@ -39,47 +39,48 @@ export default function AdminCategoryForm({ category }: { category: Category | n
 
     return (
         <AdminLayout
-            title={isEditing ? 'Edit category' : 'Create category'}
-            subtitle="Categories drive navigation, category hero sections and the structure of your storefront."
+            title={isEditing ? 'Редактирование категории' : 'Создание категории'}
+            subtitle="Категории управляют навигацией, заголовками разделов и структурой витрины магазина."
         >
-            <Head title={isEditing ? 'Edit Category' : 'Create Category'} />
+            <Head title={isEditing ? 'Редактирование категории' : 'Создание категории'} />
 
             <form onSubmit={submit} className="space-y-6">
                 <div className="grid gap-6 lg:grid-cols-2">
-                    <AdminField label="Category name" error={errors.name}>
+                    <AdminField label="Название категории" error={errors.name}>
                         <AdminInput value={data.name} onChange={(event) => setData('name', event.target.value)} />
                     </AdminField>
 
-                    <AdminField label="Slug" error={errors.slug} hint="Leave blank to generate from the name.">
+                    <AdminField label="Slug" error={errors.slug} hint="Оставьте пустым, чтобы сгенерировать из названия.">
                         <AdminInput value={data.slug} onChange={(event) => setData('slug', event.target.value)} />
                     </AdminField>
 
-                    <AdminField label="Hero title" error={errors.hero_title}>
+                    <AdminField label="Заголовок баннера" error={errors.hero_title}>
                         <AdminInput value={data.hero_title} onChange={(event) => setData('hero_title', event.target.value)} />
                     </AdminField>
 
-                    <AdminField label="Sort order" error={errors.sort_order}>
+                    <AdminField label="Порядок сортировки" error={errors.sort_order}>
                         <AdminInput type="number" min="0" value={data.sort_order} onChange={(event) => setData('sort_order', event.target.value)} />
                     </AdminField>
                 </div>
 
-                <AdminField label="Description" error={errors.description}>
+                <AdminField label="Описание" error={errors.description}>
                     <AdminTextarea value={data.description} onChange={(event) => setData('description', event.target.value)} className="min-h-24" />
                 </AdminField>
 
-                <AdminField label="Hero text" error={errors.hero_text}>
+                <AdminField label="Текст баннера" error={errors.hero_text}>
                     <AdminTextarea value={data.hero_text} onChange={(event) => setData('hero_text', event.target.value)} />
                 </AdminField>
 
-                <AdminCheckbox label="Visible on storefront" checked={data.is_active} onChange={(checked) => setData('is_active', checked)} />
+                <AdminCheckbox label="Показывать на витрине" checked={data.is_active} onChange={(checked) => setData('is_active', checked)} />
 
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-6">
                     <Link href={route('admin.categories.index')} className="text-sm text-slate-400 hover:text-white">
-                        Back to categories
+                        Назад к категориям
                     </Link>
-                    <AdminFormActions processing={processing} submitLabel={isEditing ? 'Save category' : 'Create category'} />
+                    <AdminFormActions processing={processing} submitLabel={isEditing ? 'Сохранить категорию' : 'Создать категорию'} />
                 </div>
             </form>
         </AdminLayout>
     );
 }
+

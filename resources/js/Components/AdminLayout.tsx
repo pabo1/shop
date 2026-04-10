@@ -1,13 +1,13 @@
-import { PageProps } from '@/types';
+﻿import { PageProps } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
 import { PropsWithChildren } from 'react';
 
 const links = [
-    { href: '/admin', label: 'Overview' },
-    { href: '/admin/products', label: 'Products' },
-    { href: '/admin/categories', label: 'Categories' },
-    { href: '/admin/articles', label: 'Blog & News' },
-    { href: '/admin/blocks', label: 'Info Blocks' },
+    { href: '/admin', label: 'Обзор' },
+    { href: '/admin/products', label: 'Товары' },
+    { href: '/admin/categories', label: 'Категории' },
+    { href: '/admin/articles', label: 'Блог и новости' },
+    { href: '/admin/blocks', label: 'Инфоблоки' },
 ];
 
 export default function AdminLayout({
@@ -45,7 +45,7 @@ export default function AdminLayout({
 
                     <div className="mt-8 space-y-3 text-sm">
                         <Link href="/" className="block rounded-2xl border border-slate-800 px-4 py-3 text-slate-300">
-                            Back to storefront
+                            Вернуться на сайт
                         </Link>
                         <Link
                             href={route('logout')}
@@ -53,7 +53,7 @@ export default function AdminLayout({
                             as="button"
                             className="block w-full rounded-2xl bg-[color:var(--shop-accent)] px-4 py-3 text-left text-white"
                         >
-                            Log out
+                            Выйти
                         </Link>
                     </div>
                 </aside>
@@ -78,3 +78,4 @@ export default function AdminLayout({
         </div>
     );
 }
+

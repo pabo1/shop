@@ -1,4 +1,4 @@
-import InputError from '@/Components/InputError';
+﻿import InputError from '@/Components/InputError';
 import type {
     InputHTMLAttributes,
     PropsWithChildren,
@@ -73,8 +73,9 @@ export function AdminFormActions({
                 disabled={processing}
                 className="rounded-full bg-[color:var(--shop-accent)] px-5 py-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-60"
             >
-                {processing ? 'Saving...' : submitLabel}
+                {processing ? 'Сохранение...' : submitLabel}
             </button>
         </div>
     );
 }
+

@@ -1,28 +1,28 @@
-import AdminLayout from '@/Components/AdminLayout';
+﻿import AdminLayout from '@/Components/AdminLayout';
 import { Head, Link, router } from '@inertiajs/react';
 import { Product } from '@/types/shop';
 import { Currency } from '@/Components/ShopSections';
 
 export default function AdminProductsIndex({ products }: { products: Product[] }) {
     const destroyProduct = (product: Product) => {
-        if (confirm(`Delete product \"${product.name}\"?`)) {
+        if (confirm(`Удалить товар \"${product.name}\"?`)) {
             router.delete(route('admin.products.destroy', product.id));
         }
     };
 
     return (
         <AdminLayout
-            title="Products"
-            subtitle="Manage catalog items, prices, stock and featured placement from one admin section."
+            title="Товары"
+            subtitle="Управляйте товарами каталога, ценами, остатками и размещением на витрине в одном разделе."
         >
-            <Head title="Admin Products" />
+            <Head title="Товары" />
 
             <div className="mb-6 flex justify-end">
                 <Link
                     href={route('admin.products.create')}
                     className="rounded-full bg-[color:var(--shop-accent)] px-5 py-3 text-sm font-medium text-white"
                 >
-                    Add product
+                    Добавить товар
                 </Link>
             </div>
 
@@ -30,12 +30,12 @@ export default function AdminProductsIndex({ products }: { products: Product[] }
                 <table className="min-w-full divide-y divide-slate-800 text-left text-sm">
                     <thead className="bg-slate-900/80 text-slate-400">
                         <tr>
-                            <th className="px-5 py-4 font-medium">Product</th>
-                            <th className="px-5 py-4 font-medium">Category</th>
-                            <th className="px-5 py-4 font-medium">Price</th>
-                            <th className="px-5 py-4 font-medium">Stock</th>
-                            <th className="px-5 py-4 font-medium">Status</th>
-                            <th className="px-5 py-4 font-medium">Actions</th>
+                            <th className="px-5 py-4 font-medium">Товар</th>
+                            <th className="px-5 py-4 font-medium">Категория</th>
+                            <th className="px-5 py-4 font-medium">Цена</th>
+                            <th className="px-5 py-4 font-medium">Остаток</th>
+                            <th className="px-5 py-4 font-medium">Статус</th>
+                            <th className="px-5 py-4 font-medium">Действия</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-800 bg-slate-950/40">
@@ -51,16 +51,16 @@ export default function AdminProductsIndex({ products }: { products: Product[] }
                                 </td>
                                 <td className="px-5 py-4 text-slate-300">{product.stock}</td>
                                 <td className="px-5 py-4 text-slate-300">
-                                    {product.is_active ? 'Active' : 'Draft'}
-                                    {product.is_featured ? ' / Featured' : ''}
+                                    {product.is_active ? 'Активен' : 'Черновик'}
+                                    {product.is_featured ? ' / Рекомендуемый' : ''}
                                 </td>
                                 <td className="px-5 py-4">
                                     <div className="flex flex-wrap gap-3">
                                         <Link href={route('admin.products.edit', product.id)} className="text-sky-300 hover:text-sky-200">
-                                            Edit
+                                            Изменить
                                         </Link>
                                         <button type="button" onClick={() => destroyProduct(product)} className="text-rose-300 hover:text-rose-200">
-                                            Delete
+                                            Удалить
                                         </button>
                                     </div>
                                 </td>
@@ -72,3 +72,4 @@ export default function AdminProductsIndex({ products }: { products: Product[] }
         </AdminLayout>
     );
 }
+
