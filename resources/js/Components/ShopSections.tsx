@@ -94,7 +94,7 @@ export function HeroBlocks({ blocks }: { blocks: ContentBlock[] }) {
             {blocks.map((block, index) => (
                 <div
                     key={block.id}
-                    className={index === 0 ? 'rounded-[36px] bg-[linear-gradient(135deg,#13212c_0%,#31404c_60%,#c96f3b_100%)] p-8 text-white lg:min-h-[26rem] lg:p-14' : 'rounded-[36px] border border-stone-200 bg-[color:var(--shop-panel)] p-8'}
+                    className={index === 0 ? 'rounded-[36px] bg-[linear-gradient(135deg,#13212c_0%,#31404c_60%,#c96f3b_100%)] p-8 text-white lg:col-span-2 lg:min-h-[26rem] lg:p-14' : 'rounded-[36px] border border-stone-200 bg-[color:var(--shop-panel)] p-8'}
                 >
                     <p className={index === 0 ? 'text-sm uppercase tracking-[0.28em] text-white/70' : 'text-sm uppercase tracking-[0.28em] text-[color:var(--shop-accent)]'}>
                         {block.subtitle}
@@ -142,6 +142,7 @@ export function Pagination<T>({ items }: { items: Paginated<T> }) {
         </div>
     );
 }
+
 
 
 
