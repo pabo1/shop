@@ -1,0 +1,30 @@
+@import url('https://fonts.bunny.net/css?family=outfit:300,400,500,600,700|manrope:400,500,600,700');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --shop-ink: #13212c;
+        --shop-muted: #61717d;
+        --shop-sand: #f4ede2;
+        --shop-accent: #c96f3b;
+        --shop-panel: #fffdf8;
+        --shop-line: #dfd3c3;
+    }
+
+    body {
+        @apply bg-stone-50 text-slate-900;
+        font-family: 'Manrope', sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: 'Outfit', sans-serif;
+    }
+}
